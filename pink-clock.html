@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #F8E5ED;
+  font-family: Georgia, serif;
+}
+
+.clock {
+  width: 220px;
+  height: 220px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 25px;
+  color: #B65E87;
+}
+
+.small {
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.time {
+  font-size: 43px;
+  margin: 14px 0;
+}
+
+.date {
+  font-size: 13px;
+}
+
+.quote {
+  font-size: 13px;
+  font-style: italic;
+  margin-top: 18px;
+}
+</style>
+</head>
+<body>
+<div class="clock">
+  <div class="small">♡ STUDY TIME ♡</div>
+  <div class="time" id="time">00:00</div>
+  <div class="date" id="date"></div>
+  <div class="quote">make today lovely ♡</div>
+</div>
+
+<script>
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById("time").textContent =
+    now.toLocaleTimeString("en-MY", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+      timeZone: "Asia/Kuala_Lumpur"
+    });
+
+  document.getElementById("date").textContent =
+    now.toLocaleDateString("en-MY", {
+      day: "numeric",
+      month: "long",
+      timeZone: "Asia/Kuala_Lumpur"
+    });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+</body>
+</html>
